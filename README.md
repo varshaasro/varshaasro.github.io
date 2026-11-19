@@ -8,6 +8,10 @@ repo (no app source code) so the same files can serve every app via GitHub's spe
 - **`app-ads.txt`** — [authorized digital sellers](https://iabtechlab.com/ads-txt/) declaration for
   ad networks (AdMob). One shared file covers every app registered under the same AdMob account;
   add a line for each additional ad network/account as needed. Must stay at the repo root.
+- **`backgammon/index.html`** — The marketing/landing page for BackGammon: hero, feature
+  highlights, and App Store/Google Play download links. Use
+  `https://varshaasro.github.io/backgammon/` as the "Marketing URL" / "Promo Text" link in App
+  Store Connect and the "App website" in Play Console's Store listing.
 - **`backgammon/privacy-policy.html`** — Privacy policy for the BackGammon app
   ([varshaasro/PopularGames](https://github.com/varshaasro/PopularGames)). Each future app gets its
   own subfolder the same way.
