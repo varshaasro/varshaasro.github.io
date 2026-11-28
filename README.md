@@ -27,6 +27,9 @@ repo (no app source code) so the same files can serve every app via GitHub's spe
   "Marketing URL"), `privacy-policy.html`, `support.html` (the App Store "Support URL"), `terms.html` and
   `delete-account.html` (Play Console's account deletion URL). The apps link to the privacy policy and terms from
   their account sheet.
+- **`space-dimension/`** — Space Dimension ([varshaasro/SpaceD](https://github.com/varshaasro/SpaceD)): `index.html`
+  (landing page, the "Marketing URL"), `privacy-policy.html` (the App Store "Privacy Policy URL"), `support.html` (the
+  "Support URL") and `terms.html`. There's no account in the app, so there's no account deletion page.
 
 Each app's "Developer Website" field (App Store Connect / Play Console) should point at
 `https://varshaasro.github.io` so ad-network crawlers find `app-ads.txt` here.

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Space Dimension — Satellites, launches, aurora and the night sky, live</title>
+<meta name="description" content="Track every satellite and piece of space debris on a 3D globe, follow rocket launches, catch the ISS and aurora, and read the day's space news. For iPhone, iPad and Mac.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #F6F7F9; --surface: #FFFFFF; --fg: #202124; --muted: #5F6368; --faint: #9AA0A6;
+    --border: rgba(32, 33, 36, 0.10); --link: #0F8A5F;
+    --font: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #060A14; --surface: #0F1626; --fg: #E8ECF4; --muted: #AEB6C6; --faint: #7D8699;
+      --border: rgba(232, 236, 244, 0.12); --link: #3DDC97; }
+  }
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--fg); font-family: var(--font); line-height: 1.6; margin: 0; padding: 48px 16px 64px; }
+  main { max-width: 680px; margin: 0 auto; }
+  a { color: var(--link); }
+  .dots { display: flex; gap: 6px; margin-bottom: 20px; }
+  .dots span { width: 14px; height: 14px; border-radius: 50%; }
+  h1 { font-size: 1.9rem; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 6px; }
+  .subtitle { color: var(--muted); font-size: 0.92rem; margin: 0 0 32px; }
+  h2 { font-size: 1.1rem; font-weight: 600; margin: 0 0 12px; }
+  section { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px 24px; margin-bottom: 16px; }
+  ul, ol { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 8px; }
+  p { margin: 0 0 12px; } p:last-child { margin-bottom: 0; }
+  footer { margin-top: 32px; color: var(--faint); font-size: 0.85rem; display: flex; gap: 16px; flex-wrap: wrap; }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<div class="dots"><span style="background:#4DA3FF"></span><span style="background:#3DDC97"></span><span style="background:#C9CED8"></span><span style="background:#FF7A4D"></span></div>
+<h1>Space Dimension</h1>
+<p class="subtitle">Satellites, launches, aurora and the night sky — live. For iPhone, iPad and Mac. Coming soon.</p>
+<section>
+  <h2>What you can do</h2>
+  <ul>
+    <li><strong>See everything in orbit</strong> — every tracked satellite and piece of debris, moving live on a 3D globe or a map. Tap one to see who owns it, when it launched and where it's going.</li>
+    <li><strong>Follow launches</strong> — upcoming and past launches, with the pad, the rocket and the webcast.</li>
+    <li><strong>Catch the ISS</strong> — when the station flies over you and where to look, plus its live video.</li>
+    <li><strong>Aurora</strong> — tonight's aurora forecast on the globe and the Kp index.</li>
+    <li><strong>Tonight's sky</strong> — cloud cover, the Moon and what's above you.</li>
+    <li><strong>Space news</strong> — the day's top stories in short cards.</li>
+    <li><strong>Play</strong> — Stardust Run, Debris Dodger and a daily space quiz.</li>
+  </ul>
+</section>
+<section>
+  <h2>Pro</h2>
+  <p>No ads, ISS pass alerts, launch and mission alerts, aurora alerts with a 3-day timeline, the 27-day outlook and
+  live solar wind, Home Screen and Lock Screen widgets, and extra game levels. Monthly, yearly or a one-time purchase.</p>
+</section>
+<section>
+  <h2>Where the data comes from</h2>
+  <p>Orbital data: U.S. Space Force via Space-Track.org; satellite status: CelesTrak. Launches and news: The Space Devs
+  (Launch Library 2 and the Spaceflight News API). Aurora and space weather: NOAA Space Weather Prediction Center.
+  Weather: Apple Weather. Positions are for information only, not for collision avoidance or satellite operations.</p>
+</section>
+<section>
+  <h2>Get it</h2>
+  <p><strong>Coming soon</strong> to the App Store, then Google Play.</p>
+  <p>Questions? See <a href="/space-dimension/support.html">Support</a> or email <a href="mailto:varshaasro@gmail.com">varshaasro@gmail.com</a>.</p>
+</section>
+<footer>
+  <a href="/space-dimension/">Space Dimension</a>
+  <a href="/space-dimension/support.html">Support</a>
+  <a href="/space-dimension/privacy-policy.html">Privacy policy</a>
+  <a href="/space-dimension/terms.html">Terms of use</a>
+</footer>
+</main>
+</body>
+</html>

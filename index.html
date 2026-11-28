@@ -133,6 +133,9 @@
     radial-gradient(80% 70% at 100% 0%, rgba(234,67,53,.25), transparent 60%), #0F131B; }
   .game.bgm .art { background: radial-gradient(110% 90% at 20% 0%, rgba(214,163,92,.40), transparent 60%),
     radial-gradient(90% 80% at 100% 100%, rgba(138,90,43,.45), transparent 60%), #1A130D; }
+  .game.space .art { background: radial-gradient(110% 90% at 20% 0%, rgba(61,220,151,.30), transparent 60%),
+    radial-gradient(90% 80% at 90% 100%, rgba(77,163,255,.35), transparent 60%), #060A14; }
+  .game.space .tag { background: rgba(61,220,151,.14); color: #1F9E6B; }
   .game .art svg { width: auto; height: 200px; border-radius: 18px; box-shadow: 0 24px 50px rgba(0,0,0,.45);
     transform: rotate(-4deg); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
   .game:hover .art svg { transform: rotate(0) scale(1.04); }
@@ -274,6 +277,29 @@
     </div>
   </section>
 
+  <section id="space">
+    <div class="reveal">
+      <div class="kicker">Beyond the board</div>
+      <h2>Look up.</h2>
+      <p class="sub">Our first app for the sky above you — live, accurate and made with the same care.</p>
+    </div>
+    <div class="games">
+      <article class="game space reveal">
+        <div class="art"><svg viewBox="0 0 420 300" role="img" aria-label="Earth with satellites in orbit"><rect width="420" height="300" rx="22" fill="#0A1226"/><circle cx="60" cy="40" r="1.6" fill="#fff" opacity=".7"/><circle cx="350" cy="60" r="1.4" fill="#fff" opacity=".6"/><circle cx="380" cy="240" r="1.8" fill="#fff" opacity=".5"/><circle cx="40" cy="250" r="1.3" fill="#fff" opacity=".6"/><ellipse cx="210" cy="150" rx="170" ry="52" fill="none" stroke="#3DDC97" stroke-opacity=".55" stroke-width="3" transform="rotate(-16 210 150)"/><circle cx="210" cy="150" r="78" fill="#2D6BE0"/><circle cx="186" cy="126" r="78" fill="#8FD0FF" opacity=".25"/><ellipse cx="210" cy="150" rx="130" ry="40" fill="none" stroke="#C9CED8" stroke-opacity=".5" stroke-width="2" stroke-dasharray="2 10" transform="rotate(12 210 150)"/><circle cx="360" cy="110" r="9" fill="#EFFFF7"/><circle cx="360" cy="110" r="22" fill="#3DDC97" opacity=".25"/><circle cx="92" cy="186" r="6" fill="#FF7A4D"/></svg></div>
+        <div class="body">
+          <h3>Space Dimension <span class="tag">Coming soon</span></h3>
+          <p>Every satellite and piece of space debris, live on a 3D globe. Follow rocket launches, catch the ISS
+            and aurora, check tonight's sky and read the day's space news.</p>
+          <div class="chips"><span>Live 3D globe</span><span>Launches</span><span>ISS &amp; aurora alerts</span><span>Space news</span></div>
+          <div class="links">
+            <a class="main" href="/space-dimension/">Discover Space Dimension</a>
+            <span class="soon">Coming soon to the App Store</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <section>
     <div class="reveal">
       <div class="kicker">How we make games</div>
@@ -331,13 +357,21 @@
           <li><a href="/backgammon/delete-account.html">Delete your account</a></li>
         </ul>
       </div>
+      <div class="card reveal">
+        <h4>Space Dimension</h4>
+        <ul>
+          <li><a href="/space-dimension/support.html">Support &amp; FAQ</a></li>
+          <li><a href="/space-dimension/privacy-policy.html">Privacy policy</a></li>
+          <li><a href="/space-dimension/terms.html">Terms of use</a></li>
+        </ul>
+      </div>
     </div>
   </section>
 
   <footer>
     <div class="row">
       <span>© <span id="y">2026</span> ASpaceRO · Made with care for players everywhere.</span>
-      <span><a href="#games">Games</a> · <a href="#help">Help</a> · <a href="mailto:varshaasro@gmail.com">Contact</a></span>
+      <span><a href="#games">Games</a> · <a href="#space">Space</a> · <a href="#help">Help</a> · <a href="mailto:varshaasro@gmail.com">Contact</a></span>
     </div>
   </footer>
 </main>
