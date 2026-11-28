@@ -20,5 +20,13 @@ repo (no app source code) so the same files can serve every app via GitHub's spe
   Google Play Console's Data Safety section (and from the support FAQ) so a user can request
   deletion without the app installed.
 
+- **`index.html`** — The developer home page, linking every app. It is what the "Developer Website"
+  address shows.
+- **`ludo-glow/`** — Ludo Glow ([varshaasro/PG-Ludo-Android](https://github.com/varshaasro/PG-Ludo-Android),
+  [varshaasro/PG-Ludo](https://github.com/varshaasro/PG-Ludo)): `index.html` (landing page, the "App website" /
+  "Marketing URL"), `privacy-policy.html`, `support.html` (the App Store "Support URL"), `terms.html` and
+  `delete-account.html` (Play Console's account deletion URL). The apps link to the privacy policy and terms from
+  their account sheet.
+
 Each app's "Developer Website" field (App Store Connect / Play Console) should point at
 `https://varshaasro.github.io` so ad-network crawlers find `app-ads.txt` here.
