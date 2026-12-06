@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Popular Games — by Nakshatra Labs</title>
+  <meta name="description" content="Popular Games makes classic board games for iPhone and Android: BackGammon and Ludo Glow. Play online with real players, or offline anytime." />
+  <meta property="og:title" content="Popular Games — by Nakshatra Labs" />
+  <meta property="og:description" content="BackGammon and Ludo Glow for iPhone and Android." />
+  <meta name="theme-color" content="#0a0614" />
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="assets/games.css" />
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <div class="container">
+      <a href="#" class="brand">
+        <img src="assets/logo.svg" alt="" />
+        <span class="brand-text">POPULAR GAMES<small>by Nakshatra Labs</small></span>
+      </a>
+      <button class="menu-btn" aria-label="Toggle menu">☰</button>
+      <ul class="nav-links">
+        <li><a href="#games">Games</a></li>
+        <li><a href="#about">How we make games</a></li>
+        <li><a href="#help">Help</a></li>
+        <li><a href="/">Nakshatra Labs ↗</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">iPhone &amp; Android</span>
+        <h1>Board games,<br /><span class="gradient">beautifully made.</span></h1>
+        <p class="lead">Classic games you grew up with, rebuilt for today. Play real people at your level online, or play anywhere offline. Free to play, fair at the table, and lovely to look at.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#games">Explore the games →</a>
+          <a class="btn btn-ghost" href="#help">Get help</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="games">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Pick a board. Roll the dice.</h2>
+          <p>Two timeless games, each with its own look and feel, and the same care for fair, friendly play.</p>
+        </div>
+        <div class="grid games-grid" id="games-grid"></div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Made for the table, not the treadmill.</h2>
+        </div>
+        <div class="grid">
+          <div class="card reveal"><div class="icon">🧑‍🤝‍🧑</div><h3>Real players first</h3><p>Online, we look for people at your level before anything else.</p></div>
+          <div class="card reveal"><div class="icon">📶</div><h3>Play anywhere</h3><p>No signal? Keep playing. Your progress catches up when you're back.</p></div>
+          <div class="card reveal"><div class="icon">🎲</div><h3>Pay for looks, not luck</h3><p>Extras change how the game looks, never how the dice fall.</p></div>
+          <div class="card reveal"><div class="icon">🔒</div><h3>Your data, respected</h3><p>Start as a guest, save with Google or Apple, delete any time.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="help">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Here when you need us.</h2>
+          <p>Support, privacy and account pages for each game.</p>
+        </div>
+        <div class="grid" id="help-grid"></div>
+        <div class="card contact-box reveal" style="margin-top:40px;">
+          <h2>Talk to us</h2>
+          <p class="lead" style="margin: 0 auto 20px;">Questions, ideas or something not working? Write to us, and include your player name and phone model.</p>
+          <a class="mail" href="mailto:varshaasro@gmail.com">varshaasro@gmail.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span class="parent-badge">© <span data-year>2026</span> Popular Games · a division of <a href="/">Nakshatra Labs</a></span>
+      <nav>
+        <a href="/backgammon/">BackGammon</a>
+        <a href="/ludo-glow/">Ludo Glow</a>
+        <a href="#help">Help</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/main.js"></script>
+  <script src="assets/games.js"></script>
+</body>
+</html>

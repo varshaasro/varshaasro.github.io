@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orbit Academy — Space &amp; Education Apps</title>
+  <meta name="description" content="Orbit Academy, by Nakshatra Labs, makes space and education apps. Space Dimension is now on the App Store." />
+  <meta property="og:title" content="Orbit Academy — Space &amp; Education Apps" />
+  <meta property="og:description" content="Learn about space the fun way. Now on the App Store." />
+  <meta name="theme-color" content="#030b17" />
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="assets/space.css" />
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <div class="container">
+      <a href="#" class="brand">
+        <img src="assets/logo.svg" alt="" />
+        <span class="brand-text">ORBIT ACADEMY<small>by Nakshatra Labs</small></span>
+      </a>
+      <button class="menu-btn" aria-label="Toggle menu">☰</button>
+      <ul class="nav-links">
+        <li><a href="#apps-section">Apps</a></li>
+        <li><a href="#learn">Features</a></li>
+        <li><a href="#support">Support</a></li>
+        <li><a href="/">Nakshatra Labs ↗</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Space &amp; Education</span>
+        <h1>The universe,<br /><span class="gradient">made easy to explore.</span></h1>
+        <p class="lead">Orbit Academy makes apps that help you understand the sky above you, for students, families and anyone who has ever looked up at the night sky.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://apps.apple.com/us/app/space-dimension/id6834117408" target="_blank" rel="noopener">Get Space Dimension →</a>
+          <a class="btn btn-ghost" href="/space-dimension/">About Space Dimension</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="apps-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Our Apps</h2>
+          <p>Space Dimension, our first app, is live on the App Store for iPhone. More are on the way.</p>
+        </div>
+        <div id="apps"></div>
+      </div>
+    </section>
+
+    <section id="learn">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>What you can explore</h2>
+          <p>Live, accurate and easy to read, made for anyone who looks up.</p>
+        </div>
+        <div class="grid">
+          <div class="card reveal"><div class="icon">🌍</div><h3>Live 3D globe</h3><p>Every satellite and piece of space debris, tracked live around the Earth.</p></div>
+          <div class="card reveal"><div class="icon">🚀</div><h3>Rocket launches</h3><p>Follow upcoming and live launches from around the world.</p></div>
+          <div class="card reveal"><div class="icon">🛰️</div><h3>ISS &amp; aurora alerts</h3><p>Know when the ISS passes overhead and when the aurora might be visible.</p></div>
+          <div class="card reveal"><div class="icon">📰</div><h3>Tonight's sky &amp; news</h3><p>What's up in the sky tonight, plus the day's space news.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="support">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Support &amp; FAQ</h2>
+          <p>Support, privacy and terms for each app.</p>
+        </div>
+        <div class="grid">
+          <div class="card help-card reveal">
+            <h3>Space Dimension</h3>
+            <ul>
+              <li><a href="/space-dimension/support.html">Support &amp; FAQ</a></li>
+              <li><a href="/space-dimension/privacy-policy.html">Privacy policy</a></li>
+              <li><a href="/space-dimension/terms.html">Terms of use</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="card contact-box reveal" style="margin-top:40px;">
+          <h2>Still need help?</h2>
+          <p class="lead" style="margin: 0 auto 20px;">We usually reply within 2 business days.</p>
+          <a class="mail" href="mailto:varshaasro@gmail.com">varshaasro@gmail.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span class="parent-badge">© <span data-year>2026</span> Orbit Academy · a division of <a href="/">Nakshatra Labs</a></span>
+      <nav>
+        <a href="/space-dimension/">Space Dimension</a>
+        <a href="/space-dimension/privacy-policy.html">Privacy</a>
+        <a href="#support">Support</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/main.js"></script>
+  <script src="assets/apps.js"></script>
+</body>
+</html>

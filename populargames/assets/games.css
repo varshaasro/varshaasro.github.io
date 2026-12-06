@@ -1,0 +1,55 @@
+/* Popular Games theme overrides on top of style.css */
+:root {
+  --bg: #0a0614;
+  --bg-2: #140b24;
+  --accent: #ff5fa2;
+  --accent-2: #ffb547;
+}
+
+.brand small { display: block; font-size: .65rem; font-weight: 500; letter-spacing: .12em; color: var(--muted); }
+.brand-text { line-height: 1.1; }
+
+.game-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.games-grid { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.game-art {
+  aspect-ratio: 16 / 10; display: grid; place-items: center; overflow: hidden;
+  background: var(--art, linear-gradient(135deg, #ff5fa2, #ffb547));
+}
+.game-art img {
+  height: 72%; width: auto; border-radius: 16px; box-shadow: 0 24px 50px rgba(0, 0, 0, .45);
+  transform: rotate(-4deg); transition: transform .4s;
+}
+.game-card:hover .game-art img { transform: rotate(0) scale(1.04); }
+.game-body { padding: 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.game-meta { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip {
+  font-size: .75rem; padding: 3px 10px; border-radius: 999px;
+  background: rgba(255, 255, 255, .07); color: var(--muted);
+}
+.chip.status-live { background: rgba(72, 220, 140, .15); color: #48dc8c; }
+.chip.status-soon { background: rgba(255, 181, 71, .15); color: #ffb547; }
+.store-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 10px; }
+.store-links a {
+  font-size: .85rem; font-weight: 600; padding: 8px 14px; border-radius: 10px;
+  border: 1px solid var(--border); transition: background .2s;
+}
+.store-links a:hover { background: var(--card); }
+.store-links a.primary { border: 0; color: #fff; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+.soon-note { font-size: .85rem; color: var(--muted); align-self: center; }
+
+.help-card h3 { margin-bottom: 12px; }
+.help-card ul { list-style: none; }
+.help-card li { margin-bottom: 8px; }
+.help-card a { color: var(--accent); }
+.help-card a:hover { text-decoration: underline; }
+
+
+.parent-badge { color: var(--muted); font-size: .9rem; }
+.parent-badge a { color: var(--accent); font-weight: 600; }
+
+.faq details {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 22px; margin-bottom: 12px;
+}
+.faq summary { cursor: pointer; font-weight: 600; }
+.faq details p { color: var(--muted); margin-top: 10px; }
+#about .grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }

@@ -20,8 +20,14 @@ repo (no app source code) so the same files can serve every app via GitHub's spe
   Google Play Console's Data Safety section (and from the support FAQ) so a user can request
   deletion without the app installed.
 
-- **`index.html`** — The developer home page, linking every app. It is what the "Developer Website"
-  address shows.
+- **`index.html`** — The company home page (Nakshatra Labs, a working name). It has two separate
+  sections, Games and Space & Education, each linking to its own division page. It is what the
+  "Developer Website" address shows. Shared styles and scripts are in `assets/`, and `404.html`
+  is the not-found page.
+- **`populargames/`** — Popular Games, the games division page: BackGammon and Ludo Glow, with
+  links to each game's own pages. The list of games is in `populargames/assets/games.js`.
+- **`space/`** — Orbit Academy, the space & education division page: Space Dimension. The list of
+  apps is in `space/assets/apps.js`.
 - **`ludo-glow/`** — Ludo Glow ([varshaasro/PG-Ludo-Android](https://github.com/varshaasro/PG-Ludo-Android),
   [varshaasro/PG-Ludo](https://github.com/varshaasro/PG-Ludo)): `index.html` (landing page, the "App website" /
   "Marketing URL"), `privacy-policy.html`, `support.html` (the App Store "Support URL"), `terms.html` and

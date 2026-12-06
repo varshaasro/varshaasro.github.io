@@ -1,393 +1,121 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ASpaceRO — Board games, beautifully made</title>
-<meta name="description" content="Ludo Glow and BackGammon: classic board games for iPhone and Android — online with real players, offline anytime.">
-<meta name="theme-color" content="#0B0D12">
-<meta property="og:title" content="ASpaceRO — Board games, beautifully made">
-<meta property="og:description" content="Ludo Glow and BackGammon for iPhone and Android.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
-<style>
-  :root {
-    color-scheme: light dark;
-    --ink: #0B0D12;
-    --bg: #F5F6F8;
-    --surface: #FFFFFF;
-    --fg: #15171C;
-    --muted: #5E6470;
-    --faint: #8C929C;
-    --line: rgba(21, 23, 28, 0.09);
-    --blue: #4285F4; --red: #EA4335; --yellow: #FBBC05; --green: #34A853;
-    --wood: #8A5A2B; --wood-soft: #F3E7D3;
-    --radius: 24px;
-    --head: 'Space Grotesk', 'Inter', system-ui, sans-serif;
-    --body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0F1116; --surface: #171A21; --fg: #EDEFF3; --muted: #A3A9B4; --faint: #737985;
-      --line: rgba(237, 239, 243, 0.10); --wood-soft: #2A2119;
-    }
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); line-height: 1.6;
-    -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-  a { color: inherit; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
-  @media (min-width: 720px) { .wrap { padding: 0 32px; } }
-
-  /* ---------- Hero ---------- */
-  .hero { position: relative; isolation: isolate; overflow: hidden; background: var(--ink); color: #F2F4F8;
-    padding-bottom: 96px; }
-  .glow { position: absolute; width: 46vmax; height: 46vmax; border-radius: 50%; filter: blur(80px);
-    opacity: .55; z-index: -1; animation: drift 22s ease-in-out infinite alternate; }
-  .glow.b { background: var(--blue); top: -18vmax; left: -10vmax; }
-  .glow.r { background: var(--red); top: 10%; right: -20vmax; animation-delay: -6s; opacity: .42; }
-  .glow.y { background: var(--yellow); bottom: -26vmax; left: 30%; animation-delay: -12s; opacity: .32; }
-  .glow.g { background: var(--green); bottom: -20vmax; left: -16vmax; animation-delay: -3s; opacity: .38; }
-  @keyframes drift { to { transform: translate(6vmax, 4vmax) scale(1.12); } }
-  .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px); background-size: 22px 22px;
-    mask-image: linear-gradient(to bottom, #000 30%, transparent 100%); }
-
-  header { display: flex; align-items: center; justify-content: space-between; padding: 24px 0; }
-  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-family: var(--head);
-    font-weight: 700; font-size: 1.15rem; letter-spacing: -.01em; }
-  .mark { display: grid; grid-template-columns: repeat(2, 12px); gap: 4px; }
-  .mark i { width: 12px; height: 12px; border-radius: 4px; }
-  nav { display: flex; gap: 6px; }
-  nav a { text-decoration: none; font-size: .92rem; font-weight: 500; color: rgba(242,244,248,.78);
-    padding: 8px 12px; border-radius: 999px; transition: background .2s, color .2s; }
-  nav a:hover { background: rgba(255,255,255,.08); color: #fff; }
-  @media (max-width: 520px) { nav a.hide-sm { display: none; } }
-
-  .hero-grid { display: grid; gap: 48px; align-items: center; padding-top: 48px; }
-  @media (min-width: 900px) { .hero-grid { grid-template-columns: 1.05fr .95fr; padding-top: 72px; } }
-  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: .82rem; font-weight: 600;
-    letter-spacing: .08em; text-transform: uppercase; color: rgba(242,244,248,.72);
-    border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.05); padding: 6px 12px; border-radius: 999px; }
-  .eyebrow b { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); }
-  h1 { font-family: var(--head); font-weight: 700; letter-spacing: -.035em; line-height: 1.02;
-    font-size: clamp(2.6rem, 7vw, 4.9rem); margin: 20px 0 18px; }
-  h1 .shine { background: linear-gradient(100deg, var(--blue), var(--red) 35%, var(--yellow) 65%, var(--green));
-    -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .lede { font-size: clamp(1.02rem, 1.6vw, 1.18rem); color: rgba(242,244,248,.76); max-width: 34em; margin: 0 0 30px; }
-  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
-  .btn { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600;
-    font-size: .98rem; padding: 14px 20px; border-radius: 14px; transition: transform .2s, box-shadow .2s, background .2s; }
-  .btn:hover { transform: translateY(-2px); }
-  .btn.primary { background: #fff; color: var(--ink); box-shadow: 0 10px 30px rgba(66,133,244,.35); }
-  .btn.ghost { color: #fff; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.04); }
-  .btn.ghost:hover { background: rgba(255,255,255,.1); }
-
-  /* Playset: boards floating in 3D with a spinning die */
-  .playset { position: relative; height: 420px; perspective: 1200px; }
-  @media (max-width: 899px) { .playset { height: 340px; } }
-  .playset .board { position: absolute; border-radius: 22px; box-shadow: 0 40px 80px rgba(0,0,0,.55),
-    0 0 0 1px rgba(255,255,255,.06); }
-  .playset .ludo { width: min(300px, 62vw); left: 4%; top: 6%; transform: rotateX(22deg) rotateZ(-10deg);
-    animation: float 9s ease-in-out infinite; }
-  .playset .bg { width: min(330px, 66vw); right: 0; bottom: 4%; transform: rotateX(24deg) rotateZ(8deg);
-    animation: float 11s ease-in-out infinite reverse; }
-  @keyframes float { 50% { translate: 0 -12px; } }
-  .die { position: absolute; width: 74px; height: 74px; top: 46%; left: 52%; transform-style: preserve-3d;
-    animation: tumble 14s linear infinite; z-index: 3; }
-  .die .f { position: absolute; inset: 0; background: linear-gradient(145deg, #fff, #E9EDF3); border-radius: 16px;
-    display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); padding: 12px; gap: 2px;
-    box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); backface-visibility: hidden; }
-  .die .f i { border-radius: 50%; }
-  .die .f i.on { background: #202124; }
-  .die .f1 i.on { background: var(--red); }
-  .die .f1 { transform: translateZ(37px); }
-  .die .f6 { transform: rotateY(180deg) translateZ(37px); }
-  .die .f2 { transform: rotateY(90deg) translateZ(37px); }
-  .die .f5 { transform: rotateY(-90deg) translateZ(37px); }
-  .die .f3 { transform: rotateX(90deg) translateZ(37px); }
-  .die .f4 { transform: rotateX(-90deg) translateZ(37px); }
-  @keyframes tumble { from { transform: rotateX(-20deg) rotateY(0) rotateZ(10deg); }
-    to { transform: rotateX(340deg) rotateY(720deg) rotateZ(370deg); } }
-  .die-shadow { position: absolute; width: 90px; height: 22px; left: calc(52% - 8px); top: calc(46% + 96px);
-    background: radial-gradient(closest-side, rgba(0,0,0,.55), transparent); filter: blur(4px); z-index: 2; }
-
-  /* ---------- Sections ---------- */
-  section { padding: 96px 0 0; }
-  .kicker { font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
-  h2 { font-family: var(--head); font-size: clamp(1.9rem, 4vw, 2.8rem); letter-spacing: -.03em; line-height: 1.1;
-    margin: 10px 0 14px; }
-  .sub { color: var(--muted); max-width: 38em; margin: 0; font-size: 1.05rem; }
-
-  .games { display: grid; gap: 22px; margin-top: 44px; }
-  @media (min-width: 900px) { .games { grid-template-columns: 1fr 1fr; } }
-  .game { position: relative; overflow: hidden; border-radius: var(--radius); background: var(--surface);
-    border: 1px solid var(--line); display: flex; flex-direction: column;
-    transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; }
-  .game:hover { transform: translateY(-6px); box-shadow: 0 30px 60px rgba(10, 14, 22, .14); }
-  .game .art { position: relative; height: 260px; display: grid; place-items: center; overflow: hidden; }
-  .game.ludo .art { background: radial-gradient(120% 90% at 20% 10%, rgba(66,133,244,.35), transparent 60%),
-    radial-gradient(90% 80% at 90% 100%, rgba(52,168,83,.30), transparent 60%),
-    radial-gradient(80% 70% at 100% 0%, rgba(234,67,53,.25), transparent 60%), #0F131B; }
-  .game.bgm .art { background: radial-gradient(110% 90% at 20% 0%, rgba(214,163,92,.40), transparent 60%),
-    radial-gradient(90% 80% at 100% 100%, rgba(138,90,43,.45), transparent 60%), #1A130D; }
-  .game.space .art { background: radial-gradient(110% 90% at 20% 0%, rgba(61,220,151,.30), transparent 60%),
-    radial-gradient(90% 80% at 90% 100%, rgba(77,163,255,.35), transparent 60%), #060A14; }
-  .game.space .tag { background: rgba(61,220,151,.14); color: #1F9E6B; }
-  .game .art svg { width: auto; height: 200px; border-radius: 18px; box-shadow: 0 24px 50px rgba(0,0,0,.45);
-    transform: rotate(-4deg); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
-  .game:hover .art svg { transform: rotate(0) scale(1.04); }
-  .game .body { padding: 26px 26px 28px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
-  .game h3 { font-family: var(--head); font-size: 1.6rem; letter-spacing: -.02em; margin: 0; display: flex; align-items: center; gap: 10px; }
-  .tag { font-family: var(--body); font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
-    padding: 4px 9px; border-radius: 999px; }
-  .game.ludo .tag { background: rgba(52,168,83,.14); color: var(--green); }
-  .game.bgm .tag { background: rgba(138,90,43,.14); color: #B7793A; }
-  .game p { margin: 0; color: var(--muted); }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chips span { font-size: .84rem; font-weight: 500; padding: 6px 11px; border-radius: 10px; background: var(--bg);
-    border: 1px solid var(--line); }
-  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 6px; }
-  .links a { text-decoration: none; font-weight: 600; font-size: .92rem; padding: 10px 14px; border-radius: 12px;
-    border: 1px solid var(--line); transition: background .2s, border-color .2s; }
-  .links a.main { color: #fff; border-color: transparent; }
-  .game.ludo .links a.main { background: linear-gradient(100deg, var(--blue), #5E97F6); }
-  .game.bgm .links a.main { background: linear-gradient(100deg, #8A5A2B, #B07A40); }
-  .links a:not(.main):hover { background: var(--bg); }
-  .soon { font-size: .92rem; color: var(--faint); padding: 10px 4px; }
-
-  .values { display: grid; gap: 16px; margin-top: 40px; }
-  @media (min-width: 720px) { .values { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1000px) { .values { grid-template-columns: repeat(4, 1fr); } }
-  .value { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 22px; }
-  .value .ico { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 14px; }
-  .value h4 { font-family: var(--head); font-size: 1.08rem; margin: 0 0 6px; letter-spacing: -.01em; }
-  .value p { margin: 0; color: var(--muted); font-size: .95rem; }
-
-  .help { margin-top: 40px; display: grid; gap: 16px; }
-  @media (min-width: 900px) { .help { grid-template-columns: 1.1fr 1fr 1fr; } }
-  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 24px; }
-  .card h4 { font-family: var(--head); margin: 0 0 12px; font-size: 1.1rem; }
-  .card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-  .card ul a { text-decoration: none; color: var(--muted); }
-  .card ul a:hover { color: var(--fg); text-decoration: underline; }
-  .contact { background: var(--ink); color: #F2F4F8; position: relative; overflow: hidden; isolation: isolate; border: 1px solid rgba(255,255,255,.08); }
-  .contact::before { content: ""; position: absolute; width: 260px; height: 260px; right: -80px; top: -80px; z-index: -1;
-    background: radial-gradient(closest-side, rgba(66,133,244,.55), transparent); filter: blur(10px); }
-  .contact p { color: rgba(242,244,248,.72); margin: 0 0 18px; }
-  .contact a.mail { display: inline-flex; text-decoration: none; font-weight: 600; background: #fff; color: var(--ink);
-    padding: 12px 16px; border-radius: 12px; word-break: break-all; }
-
-  footer { margin-top: 96px; border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--faint); font-size: .88rem; }
-  footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; }
-  footer a { text-decoration: none; color: var(--muted); }
-  footer a:hover { color: var(--fg); }
-
-  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
-  .reveal.in { opacity: 1; transform: none; }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-    .reveal { opacity: 1; transform: none; }
-    html { scroll-behavior: auto; }
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nakshatra Labs — Games and Space Education</title>
+  <meta name="description" content="Nakshatra Labs makes apps in two separate areas: Popular Games (Ludo Glow, BackGammon) and Orbit Academy (Space Dimension)." />
+  <meta property="og:title" content="Nakshatra Labs" />
+  <meta property="og:description" content="Home of Popular Games (Ludo Glow, BackGammon) and Orbit Academy (Space Dimension)." />
+  <meta name="theme-color" content="#05060f" />
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
 </head>
 <body>
+  <canvas id="stars" aria-hidden="true"></canvas>
 
-<div class="hero">
-  <span class="glow b"></span><span class="glow r"></span><span class="glow y"></span><span class="glow g"></span>
-  <div class="wrap">
-    <header>
-      <a class="brand" href="/" aria-label="ASpaceRO home">
-        <span class="mark" aria-hidden="true"><i style="background:var(--blue)"></i><i style="background:var(--red)"></i><i style="background:var(--yellow)"></i><i style="background:var(--green)"></i></span>
-        ASpaceRO
-      </a>
-      <nav aria-label="Main">
-        <a href="#games">Games</a>
-        <a href="#help" class="hide-sm">Help</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </header>
+  <header class="nav">
+    <div class="container">
+      <a href="#" class="brand"><img src="assets/logo.svg" alt="" /> NAKSHATRA LABS</a>
+      <button class="menu-btn" aria-label="Toggle menu">☰</button>
+      <ul class="nav-links">
+        <li><a href="#games">Games</a></li>
+        <li><a href="#space">Space &amp; Education</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
 
-    <div class="hero-grid">
-      <div>
-        <span class="eyebrow"><b></b> iPhone &amp; Android</span>
-        <h1>Board games,<br><span class="shine">beautifully made.</span></h1>
-        <p class="lede">Classic games you grew up with, rebuilt for today — play real people at your level online,
-          or play anywhere offline. Free to play, fair at the table, and lovely to look at.</p>
-        <div class="ctas">
-          <a class="btn primary" href="#games">Explore the games</a>
-          <a class="btn ghost" href="#contact">Get in touch</a>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Nakshatra Labs</span>
+        <h1>Apps that make you<br /><span class="gradient">play and wonder.</span></h1>
+        <p class="lead">We build apps in two separate areas: <strong>games</strong> to enjoy, and <strong>space &amp; education</strong> to learn about the universe.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#games">🎮 Games</a>
+          <a class="btn btn-primary btn-space" href="#space">🔭 Space &amp; Education</a>
         </div>
       </div>
-      <div class="playset" aria-hidden="true">
-        <svg class="board ludo" viewBox="0 0 300 300" role="img" aria-label="A Ludo board"><rect x="0" y="0" width="300" height="300" rx="22" fill="#FFFFFF"/><rect x="6" y="6" width="108" height="108" rx="16" fill="#EA4335" opacity=".9"/><rect x="20" y="20" width="80" height="80" rx="12" fill="#FFFFFF"/><circle cx="40" cy="40" r="8" fill="#EA4335"/><circle cx="80" cy="40" r="8" fill="#EA4335"/><circle cx="40" cy="80" r="8" fill="#EA4335"/><circle cx="80" cy="80" r="8" fill="#EA4335"/><rect x="186" y="6" width="108" height="108" rx="16" fill="#34A853" opacity=".9"/><rect x="200" y="20" width="80" height="80" rx="12" fill="#FFFFFF"/><circle cx="220" cy="40" r="8" fill="#34A853"/><circle cx="260" cy="40" r="8" fill="#34A853"/><circle cx="220" cy="80" r="8" fill="#34A853"/><circle cx="260" cy="80" r="8" fill="#34A853"/><rect x="186" y="186" width="108" height="108" rx="16" fill="#FBBC05" opacity=".9"/><rect x="200" y="200" width="80" height="80" rx="12" fill="#FFFFFF"/><circle cx="220" cy="220" r="8" fill="#FBBC05"/><circle cx="260" cy="220" r="8" fill="#FBBC05"/><circle cx="220" cy="260" r="8" fill="#FBBC05"/><circle cx="260" cy="260" r="8" fill="#FBBC05"/><rect x="6" y="186" width="108" height="108" rx="16" fill="#4285F4" opacity=".9"/><rect x="20" y="200" width="80" height="80" rx="12" fill="#FFFFFF"/><circle cx="40" cy="220" r="8" fill="#4285F4"/><circle cx="80" cy="220" r="8" fill="#4285F4"/><circle cx="40" cy="260" r="8" fill="#4285F4"/><circle cx="80" cy="260" r="8" fill="#4285F4"/><rect x="121" y="1" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="141" y="1" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="161" y="1" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="121" y="21" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="141" y="21" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="161" y="21" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="121" y="41" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="141" y="41" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="161" y="41" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="121" y="61" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="141" y="61" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="161" y="61" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="121" y="81" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="141" y="81" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="161" y="81" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="121" y="101" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="141" y="101" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="161" y="101" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="121" y="181" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="141" y="181" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="161" y="181" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="121" y="201" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="141" y="201" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="161" y="201" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="121" y="221" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="141" y="221" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="161" y="221" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="121" y="241" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="141" y="241" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="161" y="241" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="121" y="261" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="141" y="261" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="161" y="261" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="121" y="281" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="141" y="281" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="161" y="281" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="1" y="121" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="1" y="141" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="1" y="161" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="21" y="121" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="21" y="141" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="21" y="161" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="41" y="121" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="41" y="141" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="41" y="161" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="61" y="121" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="61" y="141" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="61" y="161" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="81" y="121" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="81" y="141" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="81" y="161" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="101" y="121" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="101" y="141" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="101" y="161" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="181" y="121" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="181" y="141" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="181" y="161" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="201" y="121" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="201" y="141" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="201" y="161" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="221" y="121" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="221" y="141" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="221" y="161" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="241" y="121" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="241" y="141" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="241" y="161" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="261" y="121" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="261" y="141" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="261" y="161" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="281" y="121" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="281" y="141" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="281" y="161" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="141" y="21" width="18" height="18" rx="4" fill="#34A853"/><rect x="141" y="261" width="18" height="18" rx="4" fill="#4285F4"/><rect x="21" y="141" width="18" height="18" rx="4" fill="#EA4335"/><rect x="261" y="141" width="18" height="18" rx="4" fill="#FBBC05"/><rect x="141" y="41" width="18" height="18" rx="4" fill="#34A853"/><rect x="141" y="241" width="18" height="18" rx="4" fill="#4285F4"/><rect x="41" y="141" width="18" height="18" rx="4" fill="#EA4335"/><rect x="241" y="141" width="18" height="18" rx="4" fill="#FBBC05"/><rect x="141" y="61" width="18" height="18" rx="4" fill="#34A853"/><rect x="141" y="221" width="18" height="18" rx="4" fill="#4285F4"/><rect x="61" y="141" width="18" height="18" rx="4" fill="#EA4335"/><rect x="221" y="141" width="18" height="18" rx="4" fill="#FBBC05"/><rect x="141" y="81" width="18" height="18" rx="4" fill="#34A853"/><rect x="141" y="201" width="18" height="18" rx="4" fill="#4285F4"/><rect x="81" y="141" width="18" height="18" rx="4" fill="#EA4335"/><rect x="201" y="141" width="18" height="18" rx="4" fill="#FBBC05"/><rect x="141" y="101" width="18" height="18" rx="4" fill="#34A853"/><rect x="141" y="181" width="18" height="18" rx="4" fill="#4285F4"/><rect x="101" y="141" width="18" height="18" rx="4" fill="#EA4335"/><rect x="181" y="141" width="18" height="18" rx="4" fill="#FBBC05"/><rect x="21" y="121" width="18" height="18" rx="4" fill="#EA4335"/><rect x="161" y="21" width="18" height="18" rx="4" fill="#34A853"/><rect x="261" y="161" width="18" height="18" rx="4" fill="#FBBC05"/><rect x="121" y="261" width="18" height="18" rx="4" fill="#4285F4"/><polygon points="120,120 120,180 150.0,150.0" fill="#EA4335"/><polygon points="120,120 180,120 150.0,150.0" fill="#34A853"/><polygon points="180,120 180,180 150.0,150.0" fill="#FBBC05"/><polygon points="120,180 180,180 150.0,150.0" fill="#4285F4"/><circle cx="130.0" cy="71.5" r="8.5" fill="rgba(0,0,0,.18)"/><circle cx="130.0" cy="70.0" r="8.5" fill="#fff"/><circle cx="130.0" cy="70.0" r="6" fill="#4285F4"/><circle cx="210.0" cy="131.5" r="8.5" fill="rgba(0,0,0,.18)"/><circle cx="210.0" cy="130.0" r="8.5" fill="#fff"/><circle cx="210.0" cy="130.0" r="6" fill="#EA4335"/><circle cx="170.0" cy="231.5" r="8.5" fill="rgba(0,0,0,.18)"/><circle cx="170.0" cy="230.0" r="8.5" fill="#fff"/><circle cx="170.0" cy="230.0" r="6" fill="#FBBC05"/><circle cx="70.0" cy="171.5" r="8.5" fill="rgba(0,0,0,.18)"/><circle cx="70.0" cy="170.0" r="8.5" fill="#fff"/><circle cx="70.0" cy="170.0" r="6" fill="#34A853"/></svg>
-        <svg class="board bg" viewBox="0 0 420 300" role="img" aria-label="A backgammon board"><rect x="0" y="0" width="420" height="300" rx="22" fill="#5B3A1E"/><rect x="14" y="14" width="188" height="272" rx="10" fill="#EBD9BB"/><rect x="218" y="14" width="188" height="272" rx="10" fill="#EBD9BB"/><polygon points="16.0,14 43.3,14 29.7,126" fill="#A0522D"/><polygon points="16.0,286 43.3,286 29.7,174" fill="#2F2A26"/><polygon points="47.3,14 74.7,14 61.0,126" fill="#2F2A26"/><polygon points="47.3,286 74.7,286 61.0,174" fill="#A0522D"/><polygon points="78.7,14 106.0,14 92.3,126" fill="#A0522D"/><polygon points="78.7,286 106.0,286 92.3,174" fill="#2F2A26"/><polygon points="110.0,14 137.3,14 123.7,126" fill="#2F2A26"/><polygon points="110.0,286 137.3,286 123.7,174" fill="#A0522D"/><polygon points="141.3,14 168.7,14 155.0,126" fill="#A0522D"/><polygon points="141.3,286 168.7,286 155.0,174" fill="#2F2A26"/><polygon points="172.7,14 200.0,14 186.3,126" fill="#2F2A26"/><polygon points="172.7,286 200.0,286 186.3,174" fill="#A0522D"/><polygon points="220.0,14 247.3,14 233.7,126" fill="#2F2A26"/><polygon points="220.0,286 247.3,286 233.7,174" fill="#A0522D"/><polygon points="251.3,14 278.7,14 265.0,126" fill="#A0522D"/><polygon points="251.3,286 278.7,286 265.0,174" fill="#2F2A26"/><polygon points="282.7,14 310.0,14 296.3,126" fill="#2F2A26"/><polygon points="282.7,286 310.0,286 296.3,174" fill="#A0522D"/><polygon points="314.0,14 341.3,14 327.7,126" fill="#A0522D"/><polygon points="314.0,286 341.3,286 327.7,174" fill="#2F2A26"/><polygon points="345.3,14 372.7,14 359.0,126" fill="#2F2A26"/><polygon points="345.3,286 372.7,286 359.0,174" fill="#A0522D"/><polygon points="376.7,14 404.0,14 390.3,126" fill="#A0522D"/><polygon points="376.7,286 404.0,286 390.3,174" fill="#2F2A26"/><circle cx="29.7" cy="32.0" r="13" fill="rgba(0,0,0,.25)"/><circle cx="29.7" cy="30.0" r="13" fill="#F7F1E6" stroke="#CDBFA6" stroke-width="2"/><circle cx="29.7" cy="56.0" r="13" fill="rgba(0,0,0,.25)"/><circle cx="29.7" cy="54.0" r="13" fill="#F7F1E6" stroke="#CDBFA6" stroke-width="2"/><circle cx="186.3" cy="272.0" r="13" fill="rgba(0,0,0,.25)"/><circle cx="186.3" cy="270.0" r="13" fill="#F7F1E6" stroke="#CDBFA6" stroke-width="2"/><circle cx="186.3" cy="248.0" r="13" fill="rgba(0,0,0,.25)"/><circle cx="186.3" cy="246.0" r="13" fill="#F7F1E6" stroke="#CDBFA6" stroke-width="2"/><circle cx="186.3" cy="224.0" r="13" fill="rgba(0,0,0,.25)"/><circle cx="186.3" cy="222.0" r="13" fill="#F7F1E6" stroke="#CDBFA6" stroke-width="2"/><circle cx="186.3" cy="200.0" r="13" fill="rgba(0,0,0,.25)"/><circle cx="186.3" cy="198.0" r="13" fill="#F7F1E6" stroke="#CDBFA6" stroke-width="2"/><circle cx="186.3" cy="176.0" r="13" fill="rgba(0,0,0,.25)"/><circle cx="186.3" cy="174.0" r="13" fill="#F7F1E6" stroke="#CDBFA6" stroke-width="2"/><circle cx="265.0" cy="272.0" r="13" fill="rgba(0,0,0,.25)"/><circle cx="265.0" cy="270.0" r="13" fill="#2A1F18" stroke="#5A4636" stroke-width="2"/><circle cx="265.0" cy="248.0" r="13" fill="rgba(0,0,0,.25)"/><circle cx="265.0" cy="246.0" r="13" fill="#2A1F18" stroke="#5A4636" stroke-width="2"/><circle cx="265.0" cy="224.0" r="13" fill="rgba(0,0,0,.25)"/><circle cx="265.0" cy="222.0" r="13" fill="#2A1F18" stroke="#5A4636" stroke-width="2"/><circle cx="390.3" cy="32.0" r="13" fill="rgba(0,0,0,.25)"/><circle cx="390.3" cy="30.0" r="13" fill="#2A1F18" stroke="#5A4636" stroke-width="2"/><circle cx="390.3" cy="56.0" r="13" fill="rgba(0,0,0,.25)"/><circle cx="390.3" cy="54.0" r="13" fill="#2A1F18" stroke="#5A4636" stroke-width="2"/><circle cx="390.3" cy="80.0" r="13" fill="rgba(0,0,0,.25)"/><circle cx="390.3" cy="78.0" r="13" fill="#2A1F18" stroke="#5A4636" stroke-width="2"/><circle cx="390.3" cy="104.0" r="13" fill="rgba(0,0,0,.25)"/><circle cx="390.3" cy="102.0" r="13" fill="#2A1F18" stroke="#5A4636" stroke-width="2"/><circle cx="390.3" cy="128.0" r="13" fill="rgba(0,0,0,.25)"/><circle cx="390.3" cy="126.0" r="13" fill="#2A1F18" stroke="#5A4636" stroke-width="2"/><circle cx="233.7" cy="32.0" r="13" fill="rgba(0,0,0,.25)"/><circle cx="233.7" cy="30.0" r="13" fill="#F7F1E6" stroke="#CDBFA6" stroke-width="2"/><circle cx="233.7" cy="56.0" r="13" fill="rgba(0,0,0,.25)"/><circle cx="233.7" cy="54.0" r="13" fill="#F7F1E6" stroke="#CDBFA6" stroke-width="2"/><circle cx="233.7" cy="80.0" r="13" fill="rgba(0,0,0,.25)"/><circle cx="233.7" cy="78.0" r="13" fill="#F7F1E6" stroke="#CDBFA6" stroke-width="2"/><circle cx="233.7" cy="104.0" r="13" fill="rgba(0,0,0,.25)"/><circle cx="233.7" cy="102.0" r="13" fill="#F7F1E6" stroke="#CDBFA6" stroke-width="2"/><circle cx="233.7" cy="272.0" r="13" fill="rgba(0,0,0,.25)"/><circle cx="233.7" cy="270.0" r="13" fill="#2A1F18" stroke="#5A4636" stroke-width="2"/><circle cx="233.7" cy="248.0" r="13" fill="rgba(0,0,0,.25)"/><circle cx="233.7" cy="246.0" r="13" fill="#2A1F18" stroke="#5A4636" stroke-width="2"/><rect x="204" y="14" width="12" height="272" fill="#4A2F18"/></svg>
-        <div class="die-shadow"></div>
-        <div class="die">
-          <div class="f f1"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><div class="f f6"><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i></div>
-          <div class="f f2"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i></div><div class="f f5"><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i></div>
-          <div class="f f3"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i></div><div class="f f4"><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+    </section>
 
-<main class="wrap">
-  <section id="games">
-    <div class="reveal">
-      <div class="kicker">Our games</div>
-      <h2>Pick a board. Roll the dice.</h2>
-      <p class="sub">Two timeless games, each with its own look and feel — and the same care for fair, friendly play.</p>
-    </div>
-
-    <div class="games">
-      <article class="game ludo reveal">
-        <div class="art"><svg class="board ludo" viewBox="0 0 300 300" role="img" aria-label="A Ludo board"><rect x="0" y="0" width="300" height="300" rx="22" fill="#FFFFFF"/><rect x="6" y="6" width="108" height="108" rx="16" fill="#EA4335" opacity=".9"/><rect x="20" y="20" width="80" height="80" rx="12" fill="#FFFFFF"/><circle cx="40" cy="40" r="8" fill="#EA4335"/><circle cx="80" cy="40" r="8" fill="#EA4335"/><circle cx="40" cy="80" r="8" fill="#EA4335"/><circle cx="80" cy="80" r="8" fill="#EA4335"/><rect x="186" y="6" width="108" height="108" rx="16" fill="#34A853" opacity=".9"/><rect x="200" y="20" width="80" height="80" rx="12" fill="#FFFFFF"/><circle cx="220" cy="40" r="8" fill="#34A853"/><circle cx="260" cy="40" r="8" fill="#34A853"/><circle cx="220" cy="80" r="8" fill="#34A853"/><circle cx="260" cy="80" r="8" fill="#34A853"/><rect x="186" y="186" width="108" height="108" rx="16" fill="#FBBC05" opacity=".9"/><rect x="200" y="200" width="80" height="80" rx="12" fill="#FFFFFF"/><circle cx="220" cy="220" r="8" fill="#FBBC05"/><circle cx="260" cy="220" r="8" fill="#FBBC05"/><circle cx="220" cy="260" r="8" fill="#FBBC05"/><circle cx="260" cy="260" r="8" fill="#FBBC05"/><rect x="6" y="186" width="108" height="108" rx="16" fill="#4285F4" opacity=".9"/><rect x="20" y="200" width="80" height="80" rx="12" fill="#FFFFFF"/><circle cx="40" cy="220" r="8" fill="#4285F4"/><circle cx="80" cy="220" r="8" fill="#4285F4"/><circle cx="40" cy="260" r="8" fill="#4285F4"/><circle cx="80" cy="260" r="8" fill="#4285F4"/><rect x="121" y="1" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="141" y="1" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="161" y="1" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="121" y="21" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="141" y="21" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="161" y="21" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="121" y="41" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="141" y="41" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="161" y="41" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="121" y="61" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="141" y="61" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="161" y="61" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="121" y="81" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="141" y="81" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="161" y="81" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="121" y="101" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="141" y="101" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="161" y="101" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="121" y="181" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="141" y="181" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="161" y="181" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="121" y="201" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="141" y="201" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="161" y="201" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="121" y="221" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="141" y="221" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="161" y="221" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="121" y="241" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="141" y="241" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="161" y="241" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="121" y="261" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="141" y="261" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="161" y="261" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="121" y="281" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="141" y="281" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="161" y="281" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="1" y="121" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="1" y="141" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="1" y="161" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="21" y="121" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="21" y="141" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="21" y="161" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="41" y="121" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="41" y="141" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="41" y="161" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="61" y="121" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="61" y="141" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="61" y="161" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="81" y="121" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="81" y="141" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="81" y="161" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="101" y="121" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="101" y="141" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="101" y="161" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="181" y="121" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="181" y="141" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="181" y="161" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="201" y="121" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="201" y="141" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="201" y="161" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="221" y="121" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="221" y="141" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="221" y="161" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="241" y="121" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="241" y="141" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="241" y="161" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="261" y="121" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="261" y="141" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="261" y="161" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="281" y="121" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="281" y="141" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="281" y="161" width="18" height="18" rx="4" fill="#F1F3F4"/><rect x="141" y="21" width="18" height="18" rx="4" fill="#34A853"/><rect x="141" y="261" width="18" height="18" rx="4" fill="#4285F4"/><rect x="21" y="141" width="18" height="18" rx="4" fill="#EA4335"/><rect x="261" y="141" width="18" height="18" rx="4" fill="#FBBC05"/><rect x="141" y="41" width="18" height="18" rx="4" fill="#34A853"/><rect x="141" y="241" width="18" height="18" rx="4" fill="#4285F4"/><rect x="41" y="141" width="18" height="18" rx="4" fill="#EA4335"/><rect x="241" y="141" width="18" height="18" rx="4" fill="#FBBC05"/><rect x="141" y="61" width="18" height="18" rx="4" fill="#34A853"/><rect x="141" y="221" width="18" height="18" rx="4" fill="#4285F4"/><rect x="61" y="141" width="18" height="18" rx="4" fill="#EA4335"/><rect x="221" y="141" width="18" height="18" rx="4" fill="#FBBC05"/><rect x="141" y="81" width="18" height="18" rx="4" fill="#34A853"/><rect x="141" y="201" width="18" height="18" rx="4" fill="#4285F4"/><rect x="81" y="141" width="18" height="18" rx="4" fill="#EA4335"/><rect x="201" y="141" width="18" height="18" rx="4" fill="#FBBC05"/><rect x="141" y="101" width="18" height="18" rx="4" fill="#34A853"/><rect x="141" y="181" width="18" height="18" rx="4" fill="#4285F4"/><rect x="101" y="141" width="18" height="18" rx="4" fill="#EA4335"/><rect x="181" y="141" width="18" height="18" rx="4" fill="#FBBC05"/><rect x="21" y="121" width="18" height="18" rx="4" fill="#EA4335"/><rect x="161" y="21" width="18" height="18" rx="4" fill="#34A853"/><rect x="261" y="161" width="18" height="18" rx="4" fill="#FBBC05"/><rect x="121" y="261" width="18" height="18" rx="4" fill="#4285F4"/><polygon points="120,120 120,180 150.0,150.0" fill="#EA4335"/><polygon points="120,120 180,120 150.0,150.0" fill="#34A853"/><polygon points="180,120 180,180 150.0,150.0" fill="#FBBC05"/><polygon points="120,180 180,180 150.0,150.0" fill="#4285F4"/><circle cx="130.0" cy="71.5" r="8.5" fill="rgba(0,0,0,.18)"/><circle cx="130.0" cy="70.0" r="8.5" fill="#fff"/><circle cx="130.0" cy="70.0" r="6" fill="#4285F4"/><circle cx="210.0" cy="131.5" r="8.5" fill="rgba(0,0,0,.18)"/><circle cx="210.0" cy="130.0" r="8.5" fill="#fff"/><circle cx="210.0" cy="130.0" r="6" fill="#EA4335"/><circle cx="170.0" cy="231.5" r="8.5" fill="rgba(0,0,0,.18)"/><circle cx="170.0" cy="230.0" r="8.5" fill="#fff"/><circle cx="170.0" cy="230.0" r="6" fill="#FBBC05"/><circle cx="70.0" cy="171.5" r="8.5" fill="rgba(0,0,0,.18)"/><circle cx="70.0" cy="170.0" r="8.5" fill="#fff"/><circle cx="70.0" cy="170.0" r="6" fill="#34A853"/></svg></div>
-        <div class="body">
-          <h3>Ludo Glow <span class="tag">Coming soon</span></h3>
-          <p>The classic dice race for 2 or 4 players. Play people at your level online, or offline as much as you like —
-            with move previews, free coins every few hours, and tables for every level.</p>
-          <div class="chips"><span>2 or 4 players</span><span>Online &amp; offline</span><span>Levels &amp; tables</span><span>Board themes</span></div>
-          <div class="links">
-            <a class="main" href="/ludo-glow/">Discover Ludo Glow</a>
-            <span class="soon">Coming soon to the App Store and Google Play</span>
+    <section id="games" class="division-section">
+      <div class="container">
+        <div class="panel panel-games reveal">
+          <div class="panel-text">
+            <span class="tag live">Live on App Store &amp; Google Play</span>
+            <h2>Popular Games</h2>
+            <p>Our games studio. Classic board games you grew up with, rebuilt for today. Play real people at your level online, or play anywhere offline.</p>
+            <ul class="points">
+              <li><strong>BackGammon</strong>: out now on iPhone and Android</li>
+              <li><strong>Ludo Glow</strong>: coming soon</li>
+              <li>Free to play, fair at the table</li>
+            </ul>
+            <a class="btn btn-primary" href="/populargames/">Visit Popular Games →</a>
           </div>
+          <div class="panel-art" aria-hidden="true">🎮</div>
         </div>
-      </article>
+      </div>
+    </section>
 
-      <article class="game bgm reveal">
-        <div class="art"><svg class="board bg" viewBox="0 0 420 300" role="img" aria-label="A backgammon board"><rect x="0" y="0" width="420" height="300" rx="22" fill="#5B3A1E"/><rect x="14" y="14" width="188" height="272" rx="10" fill="#EBD9BB"/><rect x="218" y="14" width="188" height="272" rx="10" fill="#EBD9BB"/><polygon points="16.0,14 43.3,14 29.7,126" fill="#A0522D"/><polygon points="16.0,286 43.3,286 29.7,174" fill="#2F2A26"/><polygon points="47.3,14 74.7,14 61.0,126" fill="#2F2A26"/><polygon points="47.3,286 74.7,286 61.0,174" fill="#A0522D"/><polygon points="78.7,14 106.0,14 92.3,126" fill="#A0522D"/><polygon points="78.7,286 106.0,286 92.3,174" fill="#2F2A26"/><polygon points="110.0,14 137.3,14 123.7,126" fill="#2F2A26"/><polygon points="110.0,286 137.3,286 123.7,174" fill="#A0522D"/><polygon points="141.3,14 168.7,14 155.0,126" fill="#A0522D"/><polygon points="141.3,286 168.7,286 155.0,174" fill="#2F2A26"/><polygon points="172.7,14 200.0,14 186.3,126" fill="#2F2A26"/><polygon points="172.7,286 200.0,286 186.3,174" fill="#A0522D"/><polygon points="220.0,14 247.3,14 233.7,126" fill="#2F2A26"/><polygon points="220.0,286 247.3,286 233.7,174" fill="#A0522D"/><polygon points="251.3,14 278.7,14 265.0,126" fill="#A0522D"/><polygon points="251.3,286 278.7,286 265.0,174" fill="#2F2A26"/><polygon points="282.7,14 310.0,14 296.3,126" fill="#2F2A26"/><polygon points="282.7,286 310.0,286 296.3,174" fill="#A0522D"/><polygon points="314.0,14 341.3,14 327.7,126" fill="#A0522D"/><polygon points="314.0,286 341.3,286 327.7,174" fill="#2F2A26"/><polygon points="345.3,14 372.7,14 359.0,126" fill="#2F2A26"/><polygon points="345.3,286 372.7,286 359.0,174" fill="#A0522D"/><polygon points="376.7,14 404.0,14 390.3,126" fill="#A0522D"/><polygon points="376.7,286 404.0,286 390.3,174" fill="#2F2A26"/><circle cx="29.7" cy="32.0" r="13" fill="rgba(0,0,0,.25)"/><circle cx="29.7" cy="30.0" r="13" fill="#F7F1E6" stroke="#CDBFA6" stroke-width="2"/><circle cx="29.7" cy="56.0" r="13" fill="rgba(0,0,0,.25)"/><circle cx="29.7" cy="54.0" r="13" fill="#F7F1E6" stroke="#CDBFA6" stroke-width="2"/><circle cx="186.3" cy="272.0" r="13" fill="rgba(0,0,0,.25)"/><circle cx="186.3" cy="270.0" r="13" fill="#F7F1E6" stroke="#CDBFA6" stroke-width="2"/><circle cx="186.3" cy="248.0" r="13" fill="rgba(0,0,0,.25)"/><circle cx="186.3" cy="246.0" r="13" fill="#F7F1E6" stroke="#CDBFA6" stroke-width="2"/><circle cx="186.3" cy="224.0" r="13" fill="rgba(0,0,0,.25)"/><circle cx="186.3" cy="222.0" r="13" fill="#F7F1E6" stroke="#CDBFA6" stroke-width="2"/><circle cx="186.3" cy="200.0" r="13" fill="rgba(0,0,0,.25)"/><circle cx="186.3" cy="198.0" r="13" fill="#F7F1E6" stroke="#CDBFA6" stroke-width="2"/><circle cx="186.3" cy="176.0" r="13" fill="rgba(0,0,0,.25)"/><circle cx="186.3" cy="174.0" r="13" fill="#F7F1E6" stroke="#CDBFA6" stroke-width="2"/><circle cx="265.0" cy="272.0" r="13" fill="rgba(0,0,0,.25)"/><circle cx="265.0" cy="270.0" r="13" fill="#2A1F18" stroke="#5A4636" stroke-width="2"/><circle cx="265.0" cy="248.0" r="13" fill="rgba(0,0,0,.25)"/><circle cx="265.0" cy="246.0" r="13" fill="#2A1F18" stroke="#5A4636" stroke-width="2"/><circle cx="265.0" cy="224.0" r="13" fill="rgba(0,0,0,.25)"/><circle cx="265.0" cy="222.0" r="13" fill="#2A1F18" stroke="#5A4636" stroke-width="2"/><circle cx="390.3" cy="32.0" r="13" fill="rgba(0,0,0,.25)"/><circle cx="390.3" cy="30.0" r="13" fill="#2A1F18" stroke="#5A4636" stroke-width="2"/><circle cx="390.3" cy="56.0" r="13" fill="rgba(0,0,0,.25)"/><circle cx="390.3" cy="54.0" r="13" fill="#2A1F18" stroke="#5A4636" stroke-width="2"/><circle cx="390.3" cy="80.0" r="13" fill="rgba(0,0,0,.25)"/><circle cx="390.3" cy="78.0" r="13" fill="#2A1F18" stroke="#5A4636" stroke-width="2"/><circle cx="390.3" cy="104.0" r="13" fill="rgba(0,0,0,.25)"/><circle cx="390.3" cy="102.0" r="13" fill="#2A1F18" stroke="#5A4636" stroke-width="2"/><circle cx="390.3" cy="128.0" r="13" fill="rgba(0,0,0,.25)"/><circle cx="390.3" cy="126.0" r="13" fill="#2A1F18" stroke="#5A4636" stroke-width="2"/><circle cx="233.7" cy="32.0" r="13" fill="rgba(0,0,0,.25)"/><circle cx="233.7" cy="30.0" r="13" fill="#F7F1E6" stroke="#CDBFA6" stroke-width="2"/><circle cx="233.7" cy="56.0" r="13" fill="rgba(0,0,0,.25)"/><circle cx="233.7" cy="54.0" r="13" fill="#F7F1E6" stroke="#CDBFA6" stroke-width="2"/><circle cx="233.7" cy="80.0" r="13" fill="rgba(0,0,0,.25)"/><circle cx="233.7" cy="78.0" r="13" fill="#F7F1E6" stroke="#CDBFA6" stroke-width="2"/><circle cx="233.7" cy="104.0" r="13" fill="rgba(0,0,0,.25)"/><circle cx="233.7" cy="102.0" r="13" fill="#F7F1E6" stroke="#CDBFA6" stroke-width="2"/><circle cx="233.7" cy="272.0" r="13" fill="rgba(0,0,0,.25)"/><circle cx="233.7" cy="270.0" r="13" fill="#2A1F18" stroke="#5A4636" stroke-width="2"/><circle cx="233.7" cy="248.0" r="13" fill="rgba(0,0,0,.25)"/><circle cx="233.7" cy="246.0" r="13" fill="#2A1F18" stroke="#5A4636" stroke-width="2"/><rect x="204" y="14" width="12" height="272" fill="#4A2F18"/></svg></div>
-        <div class="body">
-          <h3>BackGammon <span class="tag">Classic</span></h3>
-          <p>The game of strategy and luck, built for today. Play real opponents online, pass the phone to a friend,
-            or practice against the computer — with daily and weekly tournaments.</p>
-          <div class="chips"><span>Online play</span><span>Pass &amp; play</span><span>Tournaments</span><span>Make it yours</span></div>
-          <div class="links">
-            <a class="main" href="/backgammon/">Discover BackGammon</a>
-            <a href="https://apps.apple.com/app/id6829244421">App Store</a>
-            <a href="https://play.google.com/store/apps/details?id=com.asro.pgbackgammon">Google Play</a>
+    <section id="space" class="division-section">
+      <div class="container">
+        <div class="panel panel-space reveal">
+          <div class="panel-text">
+            <span class="tag live">Live on the App Store</span>
+            <h2>Orbit Academy</h2>
+            <p>Our space and education studio. Apps that help you understand the sky above you: live, accurate and easy to explore.</p>
+            <ul class="points">
+              <li><strong>Space Dimension</strong>: out now on iPhone</li>
+              <li>Every satellite, live on a 3D globe</li>
+              <li>Launches, ISS &amp; aurora alerts, space news</li>
+            </ul>
+            <a class="btn btn-primary btn-space" href="/space/">Visit Orbit Academy →</a>
           </div>
+          <div class="panel-art" aria-hidden="true">🔭</div>
         </div>
-      </article>
-    </div>
-  </section>
+      </div>
+    </section>
 
-  <section id="space">
-    <div class="reveal">
-      <div class="kicker">Beyond the board</div>
-      <h2>Look up.</h2>
-      <p class="sub">Our first app for the sky above you — live, accurate and made with the same care.</p>
-    </div>
-    <div class="games">
-      <article class="game space reveal">
-        <div class="art"><svg viewBox="0 0 420 300" role="img" aria-label="Earth with satellites in orbit"><rect width="420" height="300" rx="22" fill="#0A1226"/><circle cx="60" cy="40" r="1.6" fill="#fff" opacity=".7"/><circle cx="350" cy="60" r="1.4" fill="#fff" opacity=".6"/><circle cx="380" cy="240" r="1.8" fill="#fff" opacity=".5"/><circle cx="40" cy="250" r="1.3" fill="#fff" opacity=".6"/><ellipse cx="210" cy="150" rx="170" ry="52" fill="none" stroke="#3DDC97" stroke-opacity=".55" stroke-width="3" transform="rotate(-16 210 150)"/><circle cx="210" cy="150" r="78" fill="#2D6BE0"/><circle cx="186" cy="126" r="78" fill="#8FD0FF" opacity=".25"/><ellipse cx="210" cy="150" rx="130" ry="40" fill="none" stroke="#C9CED8" stroke-opacity=".5" stroke-width="2" stroke-dasharray="2 10" transform="rotate(12 210 150)"/><circle cx="360" cy="110" r="9" fill="#EFFFF7"/><circle cx="360" cy="110" r="22" fill="#3DDC97" opacity=".25"/><circle cx="92" cy="186" r="6" fill="#FF7A4D"/></svg></div>
-        <div class="body">
-          <h3>Space Dimension <span class="tag">Coming soon</span></h3>
-          <p>Every satellite and piece of space debris, live on a 3D globe. Follow rocket launches, catch the ISS
-            and aurora, check tonight's sky and read the day's space news.</p>
-          <div class="chips"><span>Live 3D globe</span><span>Launches</span><span>ISS &amp; aurora alerts</span><span>Space news</span></div>
-          <div class="links">
-            <a class="main" href="/space-dimension/">Discover Space Dimension</a>
-            <span class="soon">Coming soon to the App Store</span>
-          </div>
+    <section id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>About Nakshatra Labs</h2>
+          <p>"Nakshatra" means star, or constellation. We're a small independent company, and each of our studios has its own focus, its own apps and its own website.</p>
         </div>
-      </article>
-    </div>
-  </section>
+        <div class="grid">
+          <div class="card reveal"><div class="icon">🚀</div><h3>Ship and improve</h3><p>We get real products into people's hands quickly, then keep improving them based on feedback.</p></div>
+          <div class="card reveal"><div class="icon">🔒</div><h3>Privacy first</h3><p>We collect as little data as possible and say clearly what we do collect.</p></div>
+          <div class="card reveal"><div class="icon">🌌</div><h3>Built to last</h3><p>Fast, reliable apps made with care, for every age.</p></div>
+        </div>
+      </div>
+    </section>
 
-  <section>
-    <div class="reveal">
-      <div class="kicker">How we make games</div>
-      <h2>Made for the table, not the treadmill.</h2>
-    </div>
-    <div class="values">
-      <div class="value reveal">
-        <div class="ico" style="background:rgba(66,133,244,.14)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4285F4" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c.8-3.4 3.2-5 6-5s5.2 1.6 6 5M15 15.5c2.6-.4 4.8 1 5.5 4.5"/></svg></div>
-        <h4>Real players first</h4>
-        <p>Online, we look for people at your level before anything else.</p>
+    <section id="contact">
+      <div class="container">
+        <div class="card contact-box reveal">
+          <h2>Get in touch</h2>
+          <p class="lead" style="margin: 0 auto 20px;">Partnerships, press, or just saying hello, we'd love to hear from you.</p>
+          <a class="mail" href="mailto:varshaasro@gmail.com">varshaasro@gmail.com</a>
+        </div>
       </div>
-      <div class="value reveal">
-        <div class="ico" style="background:rgba(52,168,83,.14)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34A853" stroke-width="2" stroke-linecap="round"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><path d="M3 3l18 18"/></svg></div>
-        <h4>Play anywhere</h4>
-        <p>No signal? Keep playing — your progress catches up when you're back.</p>
-      </div>
-      <div class="value reveal">
-        <div class="ico" style="background:rgba(251,188,5,.16)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E2A500" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6L3.3 9.2l6.1-.6z"/></svg></div>
-        <h4>Pay for looks, not luck</h4>
-        <p>Extras change how the game looks — never how the dice fall.</p>
-      </div>
-      <div class="value reveal">
-        <div class="ico" style="background:rgba(234,67,53,.13)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EA4335" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
-        <h4>Your data, respected</h4>
-        <p>Start as a guest, save with Google or Apple, delete any time.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="help">
-    <div class="reveal">
-      <div class="kicker">Help</div>
-      <h2>Here when you need us.</h2>
-    </div>
-    <div class="help">
-      <div class="card contact reveal" id="contact">
-        <h4>Talk to us</h4>
-        <p>Questions, ideas or something not working? Write to us — include your player name and phone model.</p>
-        <a class="mail" href="mailto:varshaasro@gmail.com">varshaasro@gmail.com</a>
-      </div>
-      <div class="card reveal">
-        <h4>Ludo Glow</h4>
-        <ul>
-          <li><a href="/ludo-glow/support.html">Support &amp; FAQ</a></li>
-          <li><a href="/ludo-glow/privacy-policy.html">Privacy policy</a></li>
-          <li><a href="/ludo-glow/terms.html">Terms of use</a></li>
-          <li><a href="/ludo-glow/delete-account.html">Delete your account</a></li>
-        </ul>
-      </div>
-      <div class="card reveal">
-        <h4>BackGammon</h4>
-        <ul>
-          <li><a href="/backgammon/support.html">Support &amp; FAQ</a></li>
-          <li><a href="/backgammon/privacy-policy.html">Privacy policy</a></li>
-          <li><a href="/backgammon/delete-account.html">Delete your account</a></li>
-        </ul>
-      </div>
-      <div class="card reveal">
-        <h4>Space Dimension</h4>
-        <ul>
-          <li><a href="/space-dimension/support.html">Support &amp; FAQ</a></li>
-          <li><a href="/space-dimension/privacy-policy.html">Privacy policy</a></li>
-          <li><a href="/space-dimension/terms.html">Terms of use</a></li>
-        </ul>
-      </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <footer>
-    <div class="row">
-      <span>© <span id="y">2026</span> ASpaceRO · Made with care for players everywhere.</span>
-      <span><a href="#games">Games</a> · <a href="#space">Space</a> · <a href="#help">Help</a> · <a href="mailto:varshaasro@gmail.com">Contact</a></span>
+    <div class="container">
+      <span>© <span data-year>2026</span> Nakshatra Labs. All rights reserved.</span>
+      <nav>
+        <a href="/populargames/">Popular Games</a>
+        <a href="/space/">Orbit Academy</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </div>
   </footer>
-</main>
 
-<script>
-  document.getElementById('y').textContent = new Date().getFullYear();
-  // Cards rise in as they scroll into view.
-  const items = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    }), { threshold: 0.12 });
-    items.forEach((el) => io.observe(el));
-  } else {
-    items.forEach((el) => el.classList.add('in'));
-  }
-</script>
+  <script src="assets/main.js"></script>
 </body>
 </html>
