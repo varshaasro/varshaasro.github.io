@@ -26,8 +26,8 @@ const APPS = [
   function card(a) {
     const buttons = [
       a.page && `<a class="btn btn-primary" href="${esc(a.page)}">Discover ${esc(a.title)}</a>`,
-      a.links.appStore && `<a class="btn btn-store" href="${esc(a.links.appStore)}" target="_blank" rel="noopener"> Download on the App Store</a>`,
-      a.links.playStore && `<a class="btn btn-ghost" href="${esc(a.links.playStore)}" target="_blank" rel="noopener">▶ Google Play</a>`,
+      a.links.appStore && `<a class="store-badge" href="${esc(a.links.appStore)}" target="_blank" rel="noopener" aria-label="Download on the App Store"><img src="/assets/apple.svg" alt="" /><span><small>Download on the</small>App Store</span></a>`,
+      a.links.playStore && `<a class="store-badge" href="${esc(a.links.playStore)}" target="_blank" rel="noopener" aria-label="Get it on Google Play"><img src="/assets/google-play.svg" alt="" /><span><small>GET IT ON</small>Google Play</span></a>`,
       a.links.web && `<a class="btn btn-ghost" href="${esc(a.links.web)}" target="_blank" rel="noopener">🌐 Open on web</a>`,
     ].filter(Boolean).join("");
     const icon = a.icon ? `<img src="${esc(a.icon)}" alt="${esc(a.title)} icon" />` : a.emoji;

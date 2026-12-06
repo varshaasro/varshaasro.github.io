@@ -201,3 +201,14 @@ footer a:hover { color: var(--text); }
 .chip-row span { font-size: .78rem; padding: 4px 11px; border-radius: 999px; background: rgba(255, 255, 255, .07); color: var(--muted); }
 .app-row { grid-template-columns: 200px 1fr; padding: 22px 0; }
 @media (max-width: 860px) { .app-row { grid-template-columns: 1fr; } }
+
+/* App Store / Google Play badges */
+.store-badge {
+  display: inline-flex; align-items: center; gap: 9px; height: 46px; padding: 0 16px 0 13px;
+  border-radius: 10px; background: #000; color: #fff; border: 1px solid rgba(255, 255, 255, .35);
+  line-height: 1.05; transition: transform .2s, border-color .2s;
+}
+.store-badge:hover { transform: translateY(-2px); border-color: rgba(255, 255, 255, .7); }
+.store-badge img { width: 24px; height: 24px; flex: none; }
+.store-badge span { display: flex; flex-direction: column; font-size: 1.1rem; font-weight: 600; letter-spacing: -.01em; }
+.store-badge small { font-size: .62rem; font-weight: 500; letter-spacing: .02em; }

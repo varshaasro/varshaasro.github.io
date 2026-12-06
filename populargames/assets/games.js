@@ -48,8 +48,8 @@ const GAMES = [
   function card(g) {
     const store = [
       `<a class="primary" href="${esc(g.page)}">Discover ${esc(g.title)}</a>`,
-      g.links.appStore && `<a href="${esc(g.links.appStore)}" target="_blank" rel="noopener">App Store</a>`,
-      g.links.playStore && `<a href="${esc(g.links.playStore)}" target="_blank" rel="noopener">Google Play</a>`,
+      g.links.appStore && `<a class="store-badge" href="${esc(g.links.appStore)}" target="_blank" rel="noopener" aria-label="Download on the App Store"><img src="/assets/apple.svg" alt="" /><span><small>Download on the</small>App Store</span></a>`,
+      g.links.playStore && `<a class="store-badge" href="${esc(g.links.playStore)}" target="_blank" rel="noopener" aria-label="Get it on Google Play"><img src="/assets/google-play.svg" alt="" /><span><small>GET IT ON</small>Google Play</span></a>`,
       g.status === "soon" && `<span class="soon-note">Coming soon to the App Store and Google Play</span>`,
     ].filter(Boolean).join("");
     return `

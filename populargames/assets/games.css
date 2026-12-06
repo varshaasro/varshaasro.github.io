@@ -53,3 +53,6 @@
 .faq summary { cursor: pointer; font-weight: 600; }
 .faq details p { color: var(--muted); margin-top: 10px; }
 #about .grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.store-links a.store-badge { padding: 0 16px 0 13px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .35); font-size: inherit; }
+.store-links a.store-badge:hover { background: #000; }
+.store-links { align-items: center; }
