@@ -197,3 +197,7 @@ footer a:hover { color: var(--text); }
   .app-art { max-width: 360px; }
   .feature-list { grid-template-columns: 1fr; }
 }
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.chip-row span { font-size: .78rem; padding: 4px 11px; border-radius: 999px; background: rgba(255, 255, 255, .07); color: var(--muted); }
+.app-row { grid-template-columns: 200px 1fr; padding: 22px 0; }
+@media (max-width: 860px) { .app-row { grid-template-columns: 1fr; } }
