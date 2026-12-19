@@ -37,5 +37,10 @@ repo (no app source code) so the same files can serve every app via GitHub's spe
   (landing page, the "Marketing URL"), `privacy-policy.html` (the App Store "Privacy Policy URL"), `support.html` (the
   "Support URL") and `terms.html`. There's no account in the app, so there's no account deletion page.
 
+- **`PdfEditor/`** — FreePDF, a free in-browser PDF editor and installable web app, served at
+  `https://varshaasro.github.io/PdfEditor/`. Build output only: the source is in the private
+  [varshaasro/PdfEditor](https://github.com/varshaasro/PdfEditor) repo, whose workflow replaces this
+  folder on every push to its `main`. Don't edit files here by hand.
+
 Each app's "Developer Website" field (App Store Connect / Play Console) should point at
 `https://varshaasro.github.io` so ad-network crawlers find `app-ads.txt` here.
